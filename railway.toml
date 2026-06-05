@@ -1,0 +1,15 @@
+# Railway service configuration for n8n
+# Docs: https://docs.railway.com/reference/config-as-code
+
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# n8n exposes a health endpoint we can use for zero-downtime deploys.
+healthcheckPath = "/healthz"
+healthcheckTimeout = 300
+# Restart automatically if the process crashes.
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 10
+numReplicas = 1
